@@ -1,0 +1,106 @@
+# wick-watch .gitignore
+# started from github's default, then Reza kept committing his .env files
+# and then the MARCH INCIDENT happened so now this file is very long
+
+# === secrets / keys / env ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+config/local.yaml
+config/production.yaml
+# TODO: tell Omar to stop putting stripe keys in config/staging.yaml too
+config/staging.yaml
+
+# certificates (why do we even have certs in the repo, Lena — CR-2291)
+certs/
+ssl/
+*.crt
+*.cer
+tls/
+
+# === THE MARCH INCIDENT ===
+# Dmitri ran `git add .` from the project root on March 8th
+# 3.2gb of wax density CSVs, melting point tables, fragrance-load lookup grids
+# DO NOT let this happen again
+# see also: JIRA-8827 (still open lol)
+data/raw/
+data/wax_density/
+data/fragrance_loads/
+data/melt_curves/
+*.csv
+# except the sample files in tests — those are fine and small
+!tests/fixtures/*.csv
+!tests/data/*.csv
+
+# density grids that Yuki exports from her simulation tool
+wax_grids/
+**/*_density_export*.xlsx
+**/*_melt_profile_*.xlsx
+**/*_fragrance_compliance_*.xlsx
+# honestly just ignore all excel files, nothing good has ever come from one
+*.xlsx
+*.xls
+
+# === python ===
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+# pourquoi est-ce que python génère autant de fichiers inutiles
+*.pyd
+
+# === node (frontend dashboard) ===
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# === editors / IDE ===
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# jetbrains stuff — looking at you Fatima
+*.iml
+.idea/
+
+# === docker / infra ===
+docker-compose.override.yml
+.terraform/
+*.tfstate
+*.tfstate.backup
+# 不要提交这些 — never again
+terraform.tfvars
+
+# === logs ===
+logs/
+*.log
+npm-debug.log*
+
+# === misc junk ===
+*.bak
+*.tmp
+scratch/
+tmp/
+# my personal scratch dir, not for the repo
+dev_notes/
+reza_tests/
